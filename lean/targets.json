@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "0612d612a39d77408b0986dd6b55fb903232da7d4ece2865500f53ea9897a109",
-      "source": {
-        "revision": "27075aad2c13a119dc506da38657f911845ee8ff",
-        "path": "README.md",
-        "sha256": "ae94044bd6d2c4a55df847813e195ce803b752912dd43b52825e29d15f1424f7",
-        "authors": [
-          "Jeremy L. Martin",
-          "Matthew Morin",
-          "Jennifer D. Wagner"
-        ],
-        "locator": "Open Problem Garden 36880, discussion paragraph 3, spider case",
-        "prior_credit": "Martin, Morin and Wagner proved the spider reconstruction theorem via the subtree polynomial."
-      },
       "reading": {
         "en": {
           "statement": "Let T and U be finite trees. If T is a spider and the two trees have equal chromatic symmetric functions, then they are isomorphic. Here a spider has exactly one vertex of degree at least three.",
@@ -37,7 +23,45 @@
           "title": "由染色对称函数识别蜘蛛树",
           "value": "这一已知结果适用于至少三条分支，分支长度可以不同。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Paths have no branch vertex and are excluded from the first argument. The second tree is unrestricted.",
+        "correspondence": {
+          "conclusion": "Let T and U be finite trees. If T is a spider and the two trees have equal chromatic symmetric functions, then they are isomorphic. Here a spider has exactly one vertex of degree at least three.",
+          "correspondence": "The unique vertex of degree at least three is the branch vertex. The degree sequence is determined by the invariant, so a comparison tree with the same invariant is also a spider.",
+          "definitions": "All graphs are finite, simple and undirected. Trees are nonempty, connected, acyclic and unrooted. A proper coloring gives adjacent vertices different labels. For a palette of k labels, a vector of k nonnegative integers specifies the sizes of the color classes in order. Equality of chromatic symmetric functions means equality of the counts for every such vector and every positive k.",
+          "hypotheses": "Paths have no branch vertex and are excluded from the first argument. The second tree is unrestricted.",
+          "reviewer": "site-review-jZ8jboB0H_1nw1Fkom2nXLDCFaskhKLcN36uQO20qgA",
+          "scope": "The unique vertex of degree at least three is the branch vertex. The degree sequence is determined by the invariant, so a comparison tree with the same invariant is also a spider.",
+          "source_statement": "Let T and U be finite trees. If T is a spider and the two trees have equal chromatic symmetric functions, then they are isomorphic. Here a spider has exactly one vertex of degree at least three."
+        },
+        "dependencies": "Mathlib simple graphs and cardinalities of finite types. Every vertex and palette type is finite.",
+        "domains": "All graphs are finite, simple and undirected. Trees are nonempty, connected, acyclic and unrooted. A proper coloring gives adjacent vertices different labels. For a palette of k labels, a vector of k nonnegative integers specifies the sizes of the color classes in order. Equality of chromatic symmetric functions means equality of the counts for every such vector and every positive k.",
+        "evidence": {
+          "audit_sha256": "c2caa17ad776e9e5a0edab694a48a2748fee4b3e690190f0cfb1b35b8fd87b32",
+          "owner_pull_request": 1,
+          "proposal_sha256": "82ed7d5a1d901063527e313caa66cec2499d30ea936e5e3972eeaa82892e774e"
+        },
+        "nonvacuity": "A star with three leaves is a spider.",
+        "preparer": "site-publication-27075aad2c13a119dc506da38657f911845ee8ff",
+        "reviewer": "site-review-jZ8jboB0H_1nw1Fkom2nXLDCFaskhKLcN36uQO20qgA",
+        "source_sha256": "ae94044bd6d2c4a55df847813e195ce803b752912dd43b52825e29d15f1424f7",
+        "target_digest": "0612d612a39d77408b0986dd6b55fb903232da7d4ece2865500f53ea9897a109"
+      },
+      "source": {
+        "authors": [
+          "Jeremy L. Martin",
+          "Matthew Morin",
+          "Jennifer D. Wagner"
+        ],
+        "locator": "Open Problem Garden 36880, discussion paragraph 3, spider case",
+        "path": "README.md",
+        "prior_credit": "Martin, Morin and Wagner proved the spider reconstruction theorem via the subtree polynomial.",
+        "revision": "27075aad2c13a119dc506da38657f911845ee8ff",
+        "sha256": "ae94044bd6d2c4a55df847813e195ce803b752912dd43b52825e29d15f1424f7"
+      },
+      "state": "ready",
+      "target_digest": "0612d612a39d77408b0986dd6b55fb903232da7d4ece2865500f53ea9897a109"
     }
   }
 }
