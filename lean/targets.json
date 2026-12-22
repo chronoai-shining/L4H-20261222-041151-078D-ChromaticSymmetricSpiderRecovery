@@ -9,5 +9,35 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-041151-078D-ChromaticSymmetricSpiderRecovery",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "0612d612a39d77408b0986dd6b55fb903232da7d4ece2865500f53ea9897a109",
+      "source": {
+        "revision": "27075aad2c13a119dc506da38657f911845ee8ff",
+        "path": "README.md",
+        "sha256": "ae94044bd6d2c4a55df847813e195ce803b752912dd43b52825e29d15f1424f7",
+        "authors": [
+          "Jeremy L. Martin",
+          "Matthew Morin",
+          "Jennifer D. Wagner"
+        ],
+        "locator": "Open Problem Garden 36880, discussion paragraph 3, spider case",
+        "prior_credit": "Martin, Morin and Wagner proved the spider reconstruction theorem via the subtree polynomial."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let T and U be finite trees. If T is a spider and the two trees have equal chromatic symmetric functions, then they are isomorphic. Here a spider has exactly one vertex of degree at least three.",
+          "title": "Recognizing a spider from its chromatic symmetric function",
+          "value": "This written result treats arbitrary arm lengths and any number of arms from three upwards."
+        },
+        "zh": {
+          "statement": "设 T 和 U 为有限树。若 T 是蜘蛛树且两棵树的染色对称函数相同，则它们同构。这里蜘蛛树指恰有一个顶点的度数至少为三的树。",
+          "title": "由染色对称函数识别蜘蛛树",
+          "value": "这一已知结果适用于至少三条分支，分支长度可以不同。"
+        }
+      }
+    }
+  }
 }
