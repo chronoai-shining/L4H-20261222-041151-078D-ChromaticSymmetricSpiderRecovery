@@ -1,0 +1,83 @@
+{
+  "clauses": [
+    {
+      "excerpt": "spiders",
+      "id": "branch",
+      "lean_fragment": "∃! v, 3 ≤ Nat.card {w // T.Adj v w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "established",
+      "id": "recover",
+      "lean_fragment": "Nonempty (T ≃g U)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-27075aad2c13a119dc506da38657f911845ee8ff",
+  "reading": {
+    "en": {
+      "contribution": "This written result treats arbitrary arm lengths and any number of arms from three upwards.",
+      "credit": "Martin, Morin and Wagner proved the spider reconstruction theorem via the subtree polynomial.",
+      "motivation": "Does the invariant determine the lengths of the paths meeting at a single branch vertex?",
+      "statement": "Let T and U be finite trees. If T is a spider and the two trees have equal chromatic symmetric functions, then they are isomorphic. Here a spider has exactly one vertex of degree at least three.",
+      "title": "Recognizing a spider from its chromatic symmetric function"
+    },
+    "zh": {
+      "contribution": "这一已知结果适用于至少三条分支，分支长度可以不同。",
+      "credit": "Martin、Morin 和 Wagner 利用子树多项式证明了蜘蛛树的重构定理。",
+      "motivation": "这个不变量能否确定在唯一分支顶点相遇的各条路径的长度？",
+      "statement": "设 T 和 U 为有限树。若 T 是蜘蛛树且两棵树的染色对称函数相同，则它们同构。这里蜘蛛树指恰有一个顶点的度数至少为三的树。",
+      "title": "由染色对称函数识别蜘蛛树"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-041151-078D-ChromaticSymmetricSpiderRecovery",
+  "review_scope": {
+    "boundary_cases": "Paths have no branch vertex and are excluded from the first argument. The second tree is unrestricted.",
+    "correspondence": {
+      "conclusion": "Let T and U be finite trees. If T is a spider and the two trees have equal chromatic symmetric functions, then they are isomorphic. Here a spider has exactly one vertex of degree at least three.",
+      "correspondence": "The unique vertex of degree at least three is the branch vertex. The degree sequence is determined by the invariant, so a comparison tree with the same invariant is also a spider.",
+      "definitions": "All graphs are finite, simple and undirected. Trees are nonempty, connected, acyclic and unrooted. A proper coloring gives adjacent vertices different labels. For a palette of k labels, a vector of k nonnegative integers specifies the sizes of the color classes in order. Equality of chromatic symmetric functions means equality of the counts for every such vector and every positive k.",
+      "hypotheses": "Paths have no branch vertex and are excluded from the first argument. The second tree is unrestricted.",
+      "reviewer": "site-review-jZ8jboB0H_1nw1Fkom2nXLDCFaskhKLcN36uQO20qgA",
+      "scope": "The unique vertex of degree at least three is the branch vertex. The degree sequence is determined by the invariant, so a comparison tree with the same invariant is also a spider.",
+      "source_statement": "Let T and U be finite trees. If T is a spider and the two trees have equal chromatic symmetric functions, then they are isomorphic. Here a spider has exactly one vertex of degree at least three."
+    },
+    "dependencies": "Mathlib simple graphs and cardinalities of finite types. Every vertex and palette type is finite.",
+    "domains": "All graphs are finite, simple and undirected. Trees are nonempty, connected, acyclic and unrooted. A proper coloring gives adjacent vertices different labels. For a palette of k labels, a vector of k nonnegative integers specifies the sizes of the color classes in order. Equality of chromatic symmetric functions means equality of the counts for every such vector and every positive k.",
+    "nonvacuity": "A star with three leaves is a spider.",
+    "preparer": "site-publication-27075aad2c13a119dc506da38657f911845ee8ff",
+    "reviewer": "site-review-jZ8jboB0H_1nw1Fkom2nXLDCFaskhKLcN36uQO20qgA",
+    "source_sha256": "ae94044bd6d2c4a55df847813e195ce803b752912dd43b52825e29d15f1424f7",
+    "target_digest": "0612d612a39d77408b0986dd6b55fb903232da7d4ece2865500f53ea9897a109"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeremy L. Martin",
+      "Matthew Morin",
+      "Jennifer D. Wagner"
+    ],
+    "locator": "Open Problem Garden 36880, discussion paragraph 3, spider case",
+    "path": "README.md",
+    "prior_credit": "Martin, Morin and Wagner proved the spider reconstruction theorem via the subtree polynomial.",
+    "revision": "27075aad2c13a119dc506da38657f911845ee8ff",
+    "sha256": "ae94044bd6d2c4a55df847813e195ce803b752912dd43b52825e29d15f1424f7"
+  },
+  "source_digest": "ae94044bd6d2c4a55df847813e195ce803b752912dd43b52825e29d15f1424f7",
+  "sources": {
+    "README.md": {
+      "sha256": "ae94044bd6d2c4a55df847813e195ce803b752912dd43b52825e29d15f1424f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Data.Fintype.Card\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (T : SimpleGraph (Fin n)) (U : SimpleGraph (Fin m)),\n    T.IsTree → U.IsTree →\n    (∃! v, 3 ≤ Nat.card {w // T.Adj v w}) →\n    (∀ (k : ℕ), 0 < k → ∀ d : Fin k → ℕ,\n      Nat.card {f : Fin n → Fin k //\n        (∀ v w, T.Adj v w → f v ≠ f w) ∧\n        ∀ i, Nat.card {v : Fin n // f v = i} = d i} =\n      Nat.card {f : Fin m → Fin k //\n        (∀ v w, U.Adj v w → f v ≠ f w) ∧\n        ∀ i, Nat.card {v : Fin m // f v = i} = d i}) →\n    Nonempty (T ≃g U)\n",
+    "state": "preparing",
+    "target_digest": "0612d612a39d77408b0986dd6b55fb903232da7d4ece2865500f53ea9897a109"
+  },
+  "target_id": "proposition"
+}
