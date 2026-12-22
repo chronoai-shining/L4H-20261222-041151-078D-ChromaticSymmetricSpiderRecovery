@@ -17,7 +17,7 @@ cp "$repo_dir/lean/targets/proposition/Target.lean" "$build_dir/"
 cp "$source_dir/"*.lean "$build_dir/"
 export LEAN_PATH="$build_dir${LEAN_PATH:+:$LEAN_PATH}"
 
-for module in Target ProfileCounts TreeColorings TwoPalettes ConnectedCuts DegreeMoments; do
+for module in Target ProfileCounts TreeColorings TwoPalettes ConnectedCuts DegreeMoments LeafCounts CutEdges FoldedLegs; do
   lake env lean --root="$build_dir" --trust=0 -DwarningAsError=true \
     -o "$build_dir/$module.olean" "$build_dir/$module.lean"
 done

@@ -1,6 +1,9 @@
 import Target
 import ConnectedCuts
 import DegreeMoments
+import LeafCounts
+import CutEdges
+import FoldedLegs
 
 open SimpleGraph SpiderRecovery
 
@@ -19,3 +22,6 @@ example (n m : ℕ) (T : SimpleGraph (Fin n)) (U : SimpleGraph (Fin m))
   same_connected_cut_counts h hT.isAcyclic hU.isAcyclic a ha hb
 
 #print axioms SpiderRecovery.same_connected_cut_counts
+#print axioms SpiderRecovery.same_leaf_counts
+#print axioms SpiderRecovery.same_edge_side_counts
+#print axioms SpiderRecovery.folded_tail_recovers_lengths
