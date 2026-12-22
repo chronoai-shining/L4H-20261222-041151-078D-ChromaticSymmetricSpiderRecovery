@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Paths have no such vertex and are excluded, the star with three leaves is the smallest spider, and trees with two branch vertices are excluded.",
+      "clause": "branch",
+      "conclusion": "This clause restricts the first tree to spiders. The conclusion of the target is carried by the recover clause.",
+      "definitions": "The degree is the number of neighbors, and exactly one vertex has degree at least three, as on page 11 of Martin, Morin and Wagner.",
+      "dependencies": "Unique existence from Lean core and Nat.card of the neighbor subtype in Mathlib simple graphs.",
+      "hypotheses": "Both graphs are trees with equal coefficient counts for every positive palette and vector, the same hypotheses as the main target.",
+      "nonvacuity": "Spiders exist from four vertices on, with any number of legs from three upwards and arbitrary leg lengths.",
+      "quantifiers": "Unique existence of a branch vertex in the first tree. The second tree is arbitrary, so spiders are compared with all trees.",
+      "scope_and_credit": "It matches the spiders of the Garden note and of Theorem 8 of Martin, Morin and Wagner, which requires at least three legs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Corollary 5 recovers the degree sequence, so a comparison tree with the same function also has one branch vertex and is a spider.",
+      "clause": "recover",
+      "conclusion": "It concludes that the second tree is isomorphic to the spider, so the function distinguishes spiders among all trees.",
+      "definitions": "Nonempty of the Mathlib isomorphism type means the two trees are isomorphic as unlabeled, unrooted graphs.",
+      "dependencies": "Theorem 8 on page 11 of arXiv math/0609339v3, with Theorem 1 on page 3 proved on pages 7 to 9 and Corollary 5 on page 9.",
+      "hypotheses": "Equal coefficients for all positive palettes and vectors are equal chromatic symmetric functions, the hypothesis of the theorem.",
+      "nonvacuity": "Every spider paired with itself satisfies the hypotheses, so the implication has consistent premises and is not vacuous.",
+      "quantifiers": "The conclusion is an existence statement for one graph isomorphism, stated under the universal quantifiers over both trees.",
+      "scope_and_credit": "Credit to Martin, Morin and Wagner, who proved the spider case cited by the Garden note as reference MMW.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "82ed7d5a1d901063527e313caa66cec2499d30ea936e5e3972eeaa82892e774e",
+  "repository": "lean4human/L4H-20261222-041151-078D-ChromaticSymmetricSpiderRecovery",
+  "reviewer_operation": "site-review-jZ8jboB0H_1nw1Fkom2nXLDCFaskhKLcN36uQO20qgA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two clauses cover the spider case of discussion paragraph 3. Branch says that the first tree has exactly one vertex of degree at least three, the definition used by Martin, Morin and Wagner, while the hypotheses take an arbitrary second tree with the same chromatic symmetric function, and recover concludes isomorphism. This is the full statement that spiders are distinguished from all trees, with nothing omitted or added.",
+  "source_digest": "ae94044bd6d2c4a55df847813e195ce803b752912dd43b52825e29d15f1424f7",
+  "target_id": "proposition"
+}
